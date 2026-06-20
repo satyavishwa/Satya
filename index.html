@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satya Vishwakarma | Video Editor & Motion Graphics Designer</title>
+    <style>
+        /* --- GLOBAL STYLES & THEMING --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0b0f19;
+            color: #f3f4f6;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 0;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- ACCENTS & BUTTONS --- */
+        .cyan-text { color: #00f2fe; }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            color: #0b0f19;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #374151;
+            margin-left: 15px;
+        }
+
+        .btn-secondary:hover {
+            border-color: #00f2fe;
+            background: rgba(0, 242, 254, 0.05);
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #00f2fe;
+            margin: 15px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #9ca3af;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+
+        /* --- IMAGE CONTAINERS --- */
+        .img-fluid {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+            border: 1px solid #1f2937;
+        }
+
+        /* --- HERO SECTION --- */
+        header {
+            background: radial-gradient(circle at top right, rgba(0, 242, 254, 0.12), transparent 50%), #0b0f19;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .freelance-badge {
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px solid #00f2fe;
+            color: #00f2fe;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            display: inline-block;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        header h1 {
+            font-size: 3.8rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #9ca3af;
+            margin-bottom: 40px;
+        }
+
+        /* --- ABOUT ME SECTION --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #cbd5e1;
+            font-size: 1.1rem;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: #111827;
+            padding: 22px;
+            border-radius: 8px;
+            border: 1px solid #1f2937;
+            border-left: 4px solid #00f2fe;
+        }
+
+        .feature-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .feature-card p {
+            color: #9ca3af;
+            font-size: 0.95rem;
+        }
+
+        /* --- SERVICES SECTION --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .service-box {
+            background: #111827;
+            border: 1px solid #1f2937;
+            padding: 30px;
+            border-radius: 8px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .service-box:hover {
+            transform: translateY(-5px);
+            border-color: #00f2fe;
+        }
+
+        .service-box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .service-box p {
+            color: #9ca3af;
+            font-size: 0.95rem;
+        }
+
+        /* --- FEATURED WORK --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-card {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-card:hover {
+            border-color: #4facfe;
+            transform: scale(1.02);
+        }
+
+        .portfolio-thumb-wrap {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .portfolio-thumb-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .portfolio-info {
+            padding: 20px;
+        }
+
+        .portfolio-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .portfolio-info p {
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        /* --- SKILLS & TOOLKIT --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .skill-list, .tool-panel {
+            background: #111827;
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid #1f2937;
+        }
+
+        .skills-grid h3 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #1f2937;
+            padding-bottom: 10px;
+            color: #00f2fe;
+        }
+
+        .skill-item {
+            margin-bottom: 20px;
+        }
+
+        .skill-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .skill-item p {
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        .tools-flex {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .tool-badge {
+            background: #1f2937;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tool-badge:hover {
+            border-color: #4facfe;
+            background: rgba(79, 172, 254, 0.1);
+        }
+
+        .tool-badge strong {
+            display: block;
+            color: #fff;
+        }
+
+        .tool-badge span {
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+
+        /* --- EXPERIENCE LAYOUT --- */
+        .experience-section {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        /* --- CLIENTS SECTION --- */
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .client-card {
+            background: #111827;
+            border: 1px solid #1f2937;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .client-card h3 {
+            color: #00f2fe;
+            margin-bottom: 10px;
+            font-size: 1.25rem;
+        }
+
+        .client-card p {
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        /* --- FOOTER / CTA --- */
+        footer {
+            background: radial-gradient(circle at bottom, rgba(79, 172, 254, 0.1), transparent 60%), #070a12;
+            padding: 80px 0 40px 0;
+            border-top: 1px solid #1e293b;
+            text-align: center;
+        }
+
+        .cta-box h2 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .cta-box p {
+            color: #9ca3af;
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            font-size: 1.1rem;
+        }
+
+        .contact-details {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item h4 {
+            color: #00f2fe;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .contact-item p {
+            font-size: 1.1rem;
+            color: #fff;
+        }
+
+        .social-links a {
+            margin: 0 20px;
+            font-weight: 600;
+            color: #cbd5e1;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+
+        .social-links a:hover {
+            color: #00f2fe;
+            border-color: #00f2fe;
+        }
+
+        .copyright {
+            margin-top: 50px;
+            font-size: 0.85rem;
+            color: #4b5563;
+            border-top: 1px solid #111827;
+            padding-top: 20px;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 992px) {
+            .hero-grid, .about-grid, .skills-grid, .experience-section { grid-template-columns: 1fr; }
+            header h1 { font-size: 2.8rem; }
+            .btn-secondary { margin-left: 0; margin-top: 15px; display: block; width: max-content; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <header>
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="freelance-badge">Available for Freelance</span>
+                <h1>Satya Vishwakarma</h1>
+                <p class="cyan-text" style="font-size: 1.5rem; font-weight: 600; margin-bottom: 15px;">Video Editor & Motion Graphics Designer</p>
+                <p>I create high-retention reels, cinematic edits, motion graphics, promo ads, and documentary-style videos that turn raw footage into engaging visual stories.</p>
+                <div>
+                    <a href="https://www.youtube.com/@artifyedit" target="_blank" class="btn btn-primary">Watch Showreel</a>
+                    <a href="#portfolio" class="btn btn-secondary">View My Work</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- Screenshot (22).jpg used as design visual asset context -->
+                <img src="Screenshot (22).jpg" alt="After Effects Workspace" class="img-fluid" style="box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            </div>
+        </div>
+    </header>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <p class="subtitle">Crafting Stories Frame by Frame</p>
+            
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>I'm Satya Vishwa, a freelance Video Editor and Motion Graphics Designer with a passion for transforming raw footage into compelling visual narratives. I work with creators, brands, institutes, and businesses to produce content that captivates audiences and drives results.</p>
+                    <p>From social media reels to full-length cybersecurity documentaries, I bring technical precision, creative intuition, and cinematic sensibility to every project.</p>
+                </div>
+                <div class="about-features">
+                    <div class="feature-card">
+                        <h4>Client-Focused</h4>
+                        <p>Every edit is crafted with your audience in mind.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Fast Turnaround</h4>
+                        <p>Efficient workflows without compromising quality.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Creative Edge</h4>
+                        <p>Motion graphics that elevate your brand identity.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" style="background-color: #0d1321;">
+        <div class="container">
+            <h2>Services</h2>
+            <p class="subtitle">End-to-end video production services tailored for creators, brands, institutes, and businesses.</p>
+            
+            <div class="services-grid">
+                <div class="service-box">
+                    <h3>Instagram Reels Editing</h3>
+                    <p>High-retention short-form edits with trending pacing, captions, and effects that stop the scroll.</p>
+                </div>
+                <div class="service-box">
+                    <h3>YouTube Editing</h3>
+                    <p>Engaging long-form video edits with dynamic cuts, b-roll, and retention-optimized storytelling.</p>
+                </div>
+                <div class="service-box">
+                    <h3>Motion Graphics</h3>
+                    <p>Custom animated graphics, lower thirds, title cards, and visual effects that elevate any video.</p>
+                </div>
+                <div class="service-box">
+                    <h3>Promo Videos</h3>
+                    <p>Compelling promotional and advertisement videos that convert viewers into customers.</p>
+                </div>
+                <div class="service-box">
+                    <h3>Cybersecurity Documentary Editing</h3>
+                    <p>Cinematic documentary-style edits for tech, security, and educational content producers.</p>
+                </div>
+                <div class="service-box">
+                    <h3>Color Grading</h3>
+                    <p>Professional color correction and cinematic grading to establish mood, tone, and brand consistency.</p>
+                </div>
+                <div class="service-box">
+                    <h3>Animated Captions</h3>
+                    <p>Eye-catching animated subtitles and caption overlays that boost watch time and accessibility.</p>
+                </div>
+                <div class="service-box">
+                    <h3>Social Media Ads</h3>
+                    <p>Scroll-stopping ad creatives for Facebook, Instagram, and YouTube campaigns that drive ROI.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO SECTION / FEATURED WORK -->
+    <section id="portfolio">
+        <div class="container">
+            <h2>Featured Work</h2>
+            <p class="subtitle">A curated selection of recent work across industries and formats</p>
+            
+            <div class="portfolio-grid">
+                <!-- Card 1: Cybersecurity Masterclass -->
+                <div class="portfolio-card">
+                    <div class="portfolio-thumb-wrap">
+                        <img src="cyber security masterclass.jpg" alt="Cybersecurity Masterclass Graphic">
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Cybersecurity Documentary Reel</h3>
+                        <p>A cinematic deep-dive into ethical hacking and digital security - featuring dramatic pacing, motion graphics, and investigative storytelling.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: SaaS Explainer Pro -->
+                <div class="portfolio-card">
+                    <div class="portfolio-thumb-wrap">
+                        <img src="orignal is mine.jpg" alt="SaaS Explainer Pro Graphic">
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Motion Graphics Explainer</h3>
+                        <p>Animated explainer for a SaaS brand. Clean transitions, kinetic typography, and branded motion design that simplifies complex ideas.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Premiere Pro Workflow -->
+                <div class="portfolio-card">
+                    <div class="portfolio-thumb-wrap">
+                        <img src="Screenshot (11).jpg" alt="Premiere Pro Editing Pipeline">
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Instagram Reel Edit</h3>
+                        <p>High-energy creator reel with trending audio sync, dynamic cuts, and animated captions designed for maximum engagement.</p>
+                    </div>
+                </div>
+
+                <!-- Card 4: DaVinci Resolve Interface -->
+                <div class="portfolio-card">
+                    <div class="portfolio-thumb-wrap">
+                        <img src="color grading interface.jpg" alt="DaVinci Resolve Workspace">
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Cinematic Color Grade</h3>
+                        <p>A full-color grading reel showcasing teal-orange looks, moody film emulation, and brand-consistent color pipelines for clients.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE & PERFORMANCE SNAPSHOT -->
+    <section id="experience" style="background-color: #070a12; border-top: 1px solid #1e293b; border-bottom: 1px solid #1e293b;">
+        <div class="container experience-section">
+            <div class="exp-graphic">
+                <img src="experiance.jpg" alt="2+ Years Experience Roadmap & Stats" class="img-fluid" style="box-shadow: 0 8px 25px rgba(0,0,0,0.6);">
+            </div>
+            <div class="exp-text">
+                <h2 style="text-align: left; margin-bottom: 20px;">Experience Snapshot</h2>
+                <p style="font-size: 1.2rem; color: #cbd5e1; margin-bottom: 25px;">A track record of delivering high-quality video content across diverse industries and platforms.</p>
+                
+                <div style="margin-bottom: 15px;">
+                    <strong class="cyan-text" style="font-size: 1.1rem;">Freelance Video Editor — Creators & Influencers</strong>
+                    <p style="color: #9ca3af; font-size: 0.95rem;">Edited Instagram Reels, YouTube videos, and short-form content consistently achieving above-average retention rates.</p>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong class="cyan-text" style="font-size: 1.1rem;">Motion Graphics Designer — Brand Campaigns</strong>
+                    <p style="color: #9ca3af; font-size: 0.95rem;">Designed and animated packages for brand campaigns, product launches, and social media ad creatives.</p>
+                </div>
+                <div>
+                    <strong class="cyan-text" style="font-size: 1.1rem;">Documentary Editor — Cybersecurity & Tech</strong>
+                    <p style="color: #9ca3af; font-size: 0.95rem;">Produced cinematic documentary content for tech educators, handling complex narratives with deep visual storytelling.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS & TOOLKIT -->
+    <section id="skills" style="background-color: #0d1321;">
+        <div class="container">
+            <h2>Skills & Tools</h2>
+            <p class="subtitle">My Creative Tech Toolkit</p>
+            
+            <div class="skills-grid">
+                <div class="skill-list">
+                    <h3>Core Skills</h3>
+                    <div class="skill-item">
+                        <h4>Video Editing & Post-Production</h4>
+                        <p>Narrative pacing, multi-cam sync, audio mixing, sound design.</p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Motion Graphics & VFX</h4>
+                        <p>Kinetic typography, animated logos, transitions, visual effects.</p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Color Grading & LUT Design</h4>
+                        <p>Cinematic color science, tone matching, brand-consistent palettes.</p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Short-Form Content Strategy</h4>
+                        <p>Hook writing, retention editing, caption design for reels & shorts.</p>
+                    </div>
+                </div>
+                
+                <div class="tool-panel">
+                    <h3>Software & Toolkit</h3>
+                    <div class="tools-flex">
+                        <div class="tool-badge"><strong>Adobe Premiere</strong><span>Primary NLE</span></div>
+                        <div class="tool-badge"><strong>After Effects</strong><span>Motion & VFX</span></div>
+                        <div class="tool-badge"><strong>DaVinci Resolve</strong><span>Color Science</span></div>
+                        <div class="tool-badge"><strong>Photoshop</strong><span>Static Assets</span></div>
+                        <div class="tool-badge"><strong>CapCut / Reels</strong><span>Fast Social Edits</span></div>
+                        <div class="tool-badge"><strong>Audition</strong><span>Audio Cleanup</span></div>
+                    </div>
+                    <p style="font-size: 0.9rem; color: #9ca3af; border-top: 1px solid #1f2937; padding-top: 15px;">
+                        * <strong>Core Workflow:</strong> Hook &rarr; Clean Cuts &rarr; Captions &rarr; B-Roll &rarr; Sound Design &rarr; Color Polish
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLIENTS TARGET SECTOR -->
+    <section id="clients">
+        <div class="container">
+            <h2>Who I Work With</h2>
+            <p class="subtitle">I partner with ambitious clients who value quality, speed, and a strong visual identity</p>
+            
+            <div class="clients-grid">
+                <div class="client-card">
+                    <h3>Creators & Influencers</h3>
+                    <p>YouTube channels, Instagram creators, podcasters, and personal brands scaling output without sacrificing quality.</p>
+                </div>
+                <div class="client-card">
+                    <h3>Brands & Businesses</h3>
+                    <p>Companies needing polished video ads, product videos, and social media content that represents their brand premium.</p>
+                </div>
+                <div class="client-card">
+                    <h3>Institutes & Educators</h3>
+                    <p>Online courses, coaching programs, and educational institutes that need cinematic promos and course launch videos.</p>
+                </div>
+                <div class="client-card">
+                    <h3>Tech & Cybersecurity</h3>
+                    <p>Tech startups, cybersecurity firms, and digital platforms requiring documentary-style explainer assets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA & CONTACT FOOTER -->
+    <footer>
+        <div class="container cta-box">
+            <h2>Ready to Elevate Your Content?</h2>
+            <p>Whether you need a single reel, a full YouTube series, or a complete brand video package — let's talk about your project and show what great editing can do for your audience.</p>
+            
+            <div class="contact-details">
+                <div class="contact-item">
+                    <h4>Email</h4>
+                    <p><a href="mailto:satyvishwa@gmail.com" style="color: #00f2fe;">satyvishwa@gmail.com</a></p>
+                </div>
+                <div class="contact-item">
+                    <h4>WhatsApp</h4>
+                    <p>+91 9839891165, 9792910043</p>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 40px;">
+                <a href="https://wa.me/919839891165" target="_blank" class="btn btn-primary">Hire Me Now</a>
+            </div>
+
+            <div class="social-links">
+                <a href="https://www.instagram.com/iamsatyavart/?hl=en" target="_blank">Instagram</a>
+                <a href="https://www.youtube.com/@artifyedit" target="_blank">YouTube</a>
+            </div>
+
+            <p class="copyright">&copy; 2026 Satya Vishwakarma. All Rights Reserved. | Typically responds within 24 hours | Open to long-term collaborations.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
